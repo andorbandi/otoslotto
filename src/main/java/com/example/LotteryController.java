@@ -5,6 +5,7 @@ import java.util.Set;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
 import javafx.scene.layout.GridPane;
@@ -21,7 +22,12 @@ public class LotteryController {
 
     @FXML
     void onClickAboutButton(ActionEvent event) {
-
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle("Névjegy");
+        alert.setHeaderText("Otoslotto");
+        alert.setContentText("Otoslotto\nVerzió: 1.0.0\nSzerző: Szép Andor\n2026.12.18");
+        alert.initOwner(App.CurrentStage);
+        alert.show();
     }
 
     @FXML
@@ -31,7 +37,17 @@ public class LotteryController {
 
     @FXML
     void onClickSaveButton(ActionEvent event) {
-
+        StringBuffer sb = new StringBuffer();
+        int count = 0;
+        for (Integer number : numberSet) {
+            sb.append(number);
+            if(numberSet.size() > count) {
+                sb.append(",");
+            }
+            count++;
+        }
+        System.out.println(sb);
+        new Store().writeNumbers(sb.toString());
     }
 
     @FXML
